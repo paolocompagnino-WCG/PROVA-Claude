@@ -13494,15 +13494,15 @@ function buildHtml(){
     const pl=gpl(rif)||cpMap[rif]||null;
     const pi=pl&&pl.startsWith('data:image')?'<p style="margin:10px 0 4px"></p><img src="'+pl+'" style="max-width:540px;width:100%;border-radius:4px;display:block;margin-bottom:14px">':'';
     const num=idx+1;
-    const titolo=num+'. '+(d.comune||'—')+(d.provincia?' – '+d.provincia:'');
+    const titolo=num+'. '+(d.comune||'—')+(d.provincia?' – '+d.provincia:'')+' | Rif. '+d.rif;
     const cons=cLbl(d);
     body+='<p style="margin:18px 0 4px 0"><strong>'+titolo+'</strong></p>';
+    body+='<p style="margin:0 0 2px 0">• Indirizzo: '+(d.comune||'—')+(d.provincia?' ('+d.provincia+')':'')+'</p>';
     body+='<p style="margin:0 0 2px 0">• Superficie coperta: <strong>'+(d.sc?d.sc.toLocaleString('it-IT')+' mq':'—')+'</strong></p>';
-    if(d.altezza)body+='<p style="margin:0 0 2px 0">• Altezza sotto trave: <strong>'+d.altezza+' m</strong></p>';
-    body+='<p style="margin:0 0 2px 0">• Numero di baie di carico: </p>';
-    if(d.asking_rent)body+='<p style="margin:0 0 2px 0">• Asking rent: <strong>'+d.asking_rent+',00 €/mq/anno</strong></p>';
+    body+='<p style="margin:0 0 2px 0">• Caratteristiche tecniche: '+(d.altezza?'altezza sotto trave: <strong>'+d.altezza+' m</strong>':'<span style="background-color:#FFFF00">altezza sotto trave: n.d.</span>')+' – <span style="background-color:#FFFF00">n. baie di carico: da verificare</span></p>';
     body+='<p style="margin:0 0 2px 0">• Disponibilità: <strong>'+cons+'</strong></p>';
-    if(d.frazionabile)body+='<p style="margin:0 0 2px 0">• Note: '+d.frazionabile+'</p>';
+    body+='<p style="margin:0 0 2px 0">• Asking rent annuale: '+(d.asking_rent?'<strong>'+d.asking_rent.toFixed(2).replace('.',',')+' €/mq/anno</strong>':'<span style="background-color:#FFFF00">da verificare</span>')+'</p>';
+    body+='<p style="margin:0 0 2px 0">• Incentivi/rent free: <span style="background-color:#FFFF00">da verificare</span></p>';
     body+=pi;
   });
   body+='</div>';
@@ -13766,13 +13766,13 @@ window.prepGmail=async function(){
           imgHtml='<p style="font-size:12px;color:#888;font-style:italic">[Planimetria disponibile — allegare manualmente]</p>';
         }
       }
-      body+='<p style="margin:18px 0 4px 0"><strong>'+(idx+1)+'. '+(d.comune||'—')+(d.provincia?' – '+d.provincia:'')+'</strong></p>';
+      body+='<p style="margin:18px 0 4px 0"><strong>'+(idx+1)+'. '+(d.comune||'—')+(d.provincia?' – '+d.provincia:'')+' | Rif. '+d.rif+'</strong></p>';
+      body+='<p style="margin:0 0 2px 0">• Indirizzo: '+(d.comune||'—')+(d.provincia?' ('+d.provincia+')':'')+'</p>';
       body+='<p style="margin:0 0 2px 0">• Superficie coperta: <strong>'+(d.sc?d.sc.toLocaleString('it-IT')+' mq':'—')+'</strong></p>';
-      if(d.altezza)body+='<p style="margin:0 0 2px 0">• Altezza sotto trave: <strong>'+d.altezza+' m</strong></p>';
-      body+='<p style="margin:0 0 2px 0">• Numero di baie di carico: </p>';
-      if(d.asking_rent)body+='<p style="margin:0 0 2px 0">• Asking rent: <strong>'+d.asking_rent+',00 €/mq/anno</strong></p>';
+      body+='<p style="margin:0 0 2px 0">• Caratteristiche tecniche: '+(d.altezza?'altezza sotto trave: <strong>'+d.altezza+' m</strong>':'<span style="background-color:#FFFF00">altezza sotto trave: n.d.</span>')+' – <span style="background-color:#FFFF00">n. baie di carico: da verificare</span></p>';
       body+='<p style="margin:0 0 2px 0">• Disponibilità: <strong>'+cLbl(d)+'</strong></p>';
-      if(d.frazionabile)body+='<p style="margin:0 0 2px 0">• Note: '+d.frazionabile+'</p>';
+      body+='<p style="margin:0 0 2px 0">• Asking rent annuale: '+(d.asking_rent?'<strong>'+d.asking_rent.toFixed(2).replace('.',',')+' €/mq/anno</strong>':'<span style="background-color:#FFFF00">da verificare</span>')+'</p>';
+      body+='<p style="margin:0 0 2px 0">• Incentivi/rent free: <span style="background-color:#FFFF00">da verificare</span></p>';
       body+=imgHtml;
       idx++;
     }
